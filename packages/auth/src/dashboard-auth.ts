@@ -31,14 +31,22 @@ import {
 } from './organizations/invitation-signup.ts';
 import { prepareOrganizationOperation } from './organizations/operation.ts';
 
-/** The only public runtime boundary; never export an unguarded singleton or raw auth handler. */
-export function createDashboardAuth(options: DashboardAuthOptions) {
-  const origin = new URL(options.config.publicUrl).origin;
-  if (options.config.nodeEnv === 'production' && !origin.startsWith('https:')) {
+/** Resolve the dashboard origin and reject unsafe production configuration before startup. */
+export function resolveDashboardAuthOrigin(
+  config: Pick<DashboardAuthOptions['config'], 'publicUrl' | 'nodeEnv'>,
+): string {
+  const url = new URL(config.publicUrl);
+  if (config.nodeEnv === 'production' && url.protocol !== 'https:') {
     throw new AppError('service_unavailable', {
       detail: 'Production authentication requires HTTPS.',
     });
   }
+  return url.origin;
+}
+
+/** The only public runtime boundary; never export an unguarded singleton or raw auth handler. */
+export function createDashboardAuth(options: DashboardAuthOptions) {
+  const origin = resolveDashboardAuthOrigin(options.config);
   const deliveries = new Set<Promise<unknown>>();
   async function dispatch(request: Request, ipHash: string): Promise<Response> {
     const url = new URL(request.url);
