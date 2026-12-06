@@ -85,16 +85,20 @@ describe('entry point', () => {
     expect(await proc.exited).toBe(1);
     expect(await new Response(proc.stderr).text()).toContain('S3_ENDPOINT');
   });
-  test('production auth refuses an HTTP public URL', async () => {
-    const proc = spawnRole('serve', {
-      NODE_ENV: 'production',
-      PUBLIC_URL: 'http://localhost:3000',
-    });
-    expect(await proc.exited).toBe(1);
-    expect(await new Response(proc.stdout).text()).toContain(
-      'Production authentication requires HTTPS.',
-    );
-  });
+  test.each(['serve', 'all'])(
+    'production %s refuses an HTTP public URL before connecting',
+    async (role) => {
+      const proc = spawnRole(role, {
+        NODE_ENV: 'production',
+        PUBLIC_URL: 'http://localhost:3000',
+        DATABASE_URL: 'postgres://u:p@127.0.0.1:1/none',
+      });
+      expect(await proc.exited).toBe(1);
+      expect(await new Response(proc.stdout).text()).toContain(
+        'Production authentication requires HTTPS.',
+      );
+    },
+  );
 });
 
 describe.skipIf(!available)('process roles (needs mise run infra)', () => {

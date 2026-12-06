@@ -1,3 +1,4 @@
+import { resolveDashboardAuthOrigin } from '@backbricks/auth';
 import { type Config, createIpIdentity } from '@backbricks/core';
 import {
   createPublishableKeyLookup,
@@ -36,6 +37,7 @@ async function startRuntime(
   log: Logger,
   role: 'serve' | 'worker' | 'all',
 ): Promise<RunningRole> {
+  if (role !== 'worker') resolveDashboardAuthOrigin(config);
   const database = createDatabase(config.databaseUrl, { applicationName: `backbricks-${role}` });
   const modules = moduleCatalog.select(config.modules);
   const queue = createPostgresQueue(database.db, moduleJobDefinitions(modules), (name) =>
