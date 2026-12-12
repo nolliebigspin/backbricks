@@ -11,6 +11,8 @@ npx backbricks docs --agent
 
 Use `diff` before `push`. A destructive change requires `--allow-destructive`, confirmation and the server's destructive scope. Use `--yes` to confirm eligible writes in a script. `pull --yes` replaces local configuration with the current remote configuration. `validate` and `docs` work offline. `doctor` checks connectivity, allowed origins and public credential exposure.
 
+`backbricks logout` forgets the saved key and environment trust fingerprint for the linked deployment and project. It works offline and leaves dashboard sessions and other projects alone. Unset `BACKBRICKS_SECRET_KEY` separately. Use the dashboard to revoke a key on the server.
+
 `backbricks mcp` runs over stdio. Configure `BACKBRICKS_BASE_URL`, `BACKBRICKS_PROJECT_ID` and a locally supplied `BACKBRICKS_SECRET_KEY`, or run it from a linked site with stored credentials.
 
 | Exit | Meaning |

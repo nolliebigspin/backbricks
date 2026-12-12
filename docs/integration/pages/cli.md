@@ -47,6 +47,12 @@ npx backbricks doctor --origin https://www.example.com
 
 If a plan changes existing data destructively, it needs both the corresponding scope and explicit opt-in. Try synthetic values with `test submit forms/contact --data '<json>'`, then submit from the browser to exercise origin checks and required attachments.
 
+## Forget a local login
+
+Run `npx backbricks logout` in a linked site to forget its saved key and the trust fingerprint for environment credentials. This works offline. Outside the site, pass `--base-url` and `--project`. Other projects and dashboard sessions are unaffected.
+
+Unset `BACKBRICKS_SECRET_KEY` separately if you exported it. To revoke the key everywhere, use **Embed → Access keys** in the dashboard.
+
 ## Connect MCP
 
 Once your site is linked, run this command from its directory to register MCP with Claude Code.
