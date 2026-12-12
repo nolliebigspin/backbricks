@@ -1,5 +1,6 @@
 import { Button, ConfirmDialog, Input, Label } from '@backbricks/ui';
 import { useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -13,6 +14,7 @@ import { formsError, useFormSummary, useFormsScope, type FormInstance } from './
  */
 export function DangerZone({ form }: { form: FormInstance }) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const scope = useFormsScope();
   const client = useQueryClient();
   const summary = useFormSummary(form.key);
@@ -85,7 +87,10 @@ export function DangerZone({ form }: { form: FormInstance }) {
               });
               if (result.error) throw result.error;
               await client.invalidateQueries({ queryKey: scope.prefix });
-              window.location.assign(`/projects/${encodeURIComponent(scope.projectId)}/forms`);
+              await navigate({
+                to: '/projects/$projectId/forms',
+                params: { projectId: scope.projectId },
+              });
             });
           }}
         />

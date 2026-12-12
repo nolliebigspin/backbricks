@@ -9,6 +9,7 @@ import {
   TabsTrigger,
 } from '@backbricks/ui';
 import { useQueryClient } from '@tanstack/react-query';
+import { Link, useNavigate } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -18,6 +19,7 @@ import { accountError } from '../../auth/navigation.ts';
 import { configObject } from '../../dashboard/config-values.ts';
 import { canManage, useTenant } from '../../dashboard/context.tsx';
 import { Feedback, unwrap, useAction } from '../../dashboard/feedback.tsx';
+import { moduleIcons } from '../../dashboard/nav-link.tsx';
 import { useOperationalModules } from '../../dashboard/operational-modules.ts';
 import { useReviewCollection, useReviewCollections, useReviewsScope } from './api.ts';
 import { ReviewEmbed } from './embed.tsx';
@@ -56,7 +58,7 @@ function Collections() {
   const collections = useReviewCollections();
   const rows = collections.data?.pages.flatMap((page) => page.data) ?? [];
   return (
-    <section className="flex flex-col gap-6">
+    <section className="module-list grid gap-6">
       <PageHeader title={t('reviews.title')} description={t('reviews.summary')} />
       {collections.isPending ? (
         <output>{t('common.loading')}</output>
@@ -66,12 +68,12 @@ function Collections() {
         <ul className="divide-y rounded-md border">
           {rows.map((row) => (
             <li key={row.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
-              <a
+              <Link
                 className="break-words font-medium underline"
-                href={collectionPath(scope.projectId, row.key)}
+                to={collectionPath(scope.projectId, row.key)}
               >
                 {row.name}
-              </a>
+              </Link>
               <StatusBadge tone={row.status === 'active' ? 'positive' : 'neutral'}>
                 {t(`forms.status.${row.status}`)}
               </StatusBadge>
@@ -79,7 +81,11 @@ function Collections() {
           ))}
         </ul>
       ) : (
-        <EmptyState title={t('reviews.noCollections')} description={t('reviews.start')} />
+        <EmptyState
+          icon={moduleIcons.reviews}
+          title={t('reviews.noCollections')}
+          description={t('reviews.start')}
+        />
       )}
       {collections.hasNextPage && (
         <Button
@@ -97,13 +103,14 @@ function Collections() {
 }
 
 function CreateCollection() {
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const scope = useReviewsScope();
   const query = useQueryClient();
   const action = useAction();
   return (
     <form
-      className="flex max-w-md flex-col gap-4"
+      className="creation-panel flex max-w-xl flex-col gap-4"
       onSubmit={(event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
@@ -121,7 +128,7 @@ function CreateCollection() {
             }),
           );
           await query.invalidateQueries({ queryKey: scope.prefix });
-          window.location.assign(collectionPath(scope.projectId, collection.key));
+          await navigate({ to: collectionPath(scope.projectId, collection.key) });
         });
       }}
     >
@@ -163,9 +170,9 @@ function Collection({ collectionKey }: { collectionKey: string }) {
   const scale = configObject(collection.config)['ratingScale'];
   return (
     <section className="flex flex-col gap-5">
-      <a href={reviewsPath(scope.projectId)} className="self-start text-sm underline">
+      <Link to={reviewsPath(scope.projectId)} className="self-start text-sm underline">
         {t('reviews.back')}
-      </a>
+      </Link>
       <PageHeader title={collection.name}>
         <StatusBadge tone={collection.status === 'active' ? 'positive' : 'neutral'}>
           {t(`forms.status.${collection.status}`)}

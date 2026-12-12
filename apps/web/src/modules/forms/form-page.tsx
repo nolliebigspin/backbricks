@@ -1,4 +1,5 @@
 import { StatusBadge, Tabs, TabsContent, TabsList, TabsTrigger } from '@backbricks/ui';
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Feedback } from '../../dashboard/feedback.tsx';
@@ -22,12 +23,13 @@ export function FormPage({ formKey }: { formKey: string }) {
   if (form.isError) return <Feedback error={formsError(form.error)} />;
   return (
     <div className="space-y-6">
-      <a
+      <Link
         className="text-sm underline"
-        href={`/projects/${encodeURIComponent(scope.projectId)}/forms`}
+        to="/projects/$projectId/forms"
+        params={{ projectId: scope.projectId }}
       >
         {t('forms.back')}
-      </a>
+      </Link>
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="break-words text-2xl font-semibold">{form.data.name}</h1>
         <StatusBadge tone={form.data.status === 'active' ? 'positive' : 'neutral'}>

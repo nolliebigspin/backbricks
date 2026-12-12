@@ -1,4 +1,5 @@
 import { SnippetTabs } from '@backbricks/ui';
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { accountError } from '../../auth/navigation.ts';
@@ -17,7 +18,6 @@ export function EmbedTab({ form }: { form: FormInstance }) {
   const project = useProject();
   const integration = useIntegration();
   const settings = readSettings(form.config);
-  const projectEmbed = `/projects/${encodeURIComponent(project.id)}/embed`;
   if (integration.isPending) return <output>{t('common.loading')}</output>;
   if (integration.isError) return <Feedback error={accountError(integration.error)} />;
   const { baseUrl, publicKey } = integration.data;
@@ -33,9 +33,13 @@ export function EmbedTab({ form }: { form: FormInstance }) {
       {!publicKey && (
         <output className="block">
           {t('forms.embed.noKey')}{' '}
-          <a className="underline" href={projectEmbed}>
+          <Link
+            className="underline"
+            to="/projects/$projectId/embed"
+            params={{ projectId: project.id }}
+          >
             {t('forms.embed.keysLink')}
-          </a>
+          </Link>
         </output>
       )}
       <ul className="list-disc space-y-2 pl-5 text-sm">

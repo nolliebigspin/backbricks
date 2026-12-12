@@ -1,41 +1,48 @@
 import { BrickMarker } from '@backbricks/ui';
-import { useLocation } from '@tanstack/react-router';
-import type * as React from 'react';
+import { Link } from '@tanstack/react-router';
+import { FolderClosed, Inbox, MessagesSquare, type LucideIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 
-/** A labelled group of sidebar links; the label names the landmark for assistive technology. */
-export function NavSection({ label, children }: { label: string; children: React.ReactNode }) {
+import type { dashboardModules } from '../modules/registry.ts';
+
+export const moduleIcons = {
+  forms: Inbox,
+  uploads: FolderClosed,
+  reviews: MessagesSquare,
+} satisfies Record<(typeof dashboardModules)[number]['type'], LucideIcon>;
+
+export function NavSection({ label, children }: { label: string; children: ReactNode }) {
   return (
     <nav aria-label={label}>
-      <ul className="space-y-0.5">{children}</ul>
+      <ul className="space-y-1">{children}</ul>
     </nav>
   );
 }
 
-/**
- * Sidebar link that marks the current page with the brick (docs/DESIGN.md). `exact` links match
- * only their own path; others also stay current on their sub-pages.
- */
 export function NavLink({
   href,
   exact = false,
+  icon: Icon,
   children,
 }: {
   href: string;
   exact?: boolean;
-  children: React.ReactNode;
+  icon: LucideIcon;
+  children: ReactNode;
 }) {
-  const pathname = useLocation({ select: (location) => location.pathname });
-  const active = exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
   return (
     <li>
-      <a
-        href={href}
-        aria-current={active ? 'page' : undefined}
-        className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+      <Link
+        to={href}
+        activeOptions={{ exact, includeSearch: false }}
+        className="dashboard-link flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-foreground aria-[current=page]:bg-background aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:shadow-sm"
       >
-        <BrickMarker active={active} />
+        <Icon aria-hidden className="size-4.5 shrink-0" />
         {children}
-      </a>
+        <span className="nav-brick ml-auto flex">
+          <BrickMarker active />
+        </span>
+      </Link>
     </li>
   );
 }

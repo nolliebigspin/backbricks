@@ -83,7 +83,8 @@
     "project": "Projekt",
     "selectOrganization": "Organisation auswählen",
     "newOrganization": "Neue Organisation",
-    "chooseOrganization": "Wähle oben eine Organisation oder erstelle eine, um zu beginnen.",
+    "createOrganization": "Organisation erstellen",
+    "chooseOrganization": "Öffne die Projekte deines Teams oder erstelle eine neue Organisation.",
     "accessLost": "Diese Organisation oder dieses Projekt ist nicht verfügbar. Dein Zugriff könnte sich geändert haben. Wähle eine andere Organisation oder kontaktiere einen Inhaber.",
     "forbidden": "Nur Inhaber und Administratoren können diese Einstellungen ändern.",
     "navigation": "Organisationsnavigation",
@@ -246,7 +247,7 @@
     },
     "empty": {
       "title": "Noch keine Formulare",
-      "description": "Erstelle unten ein Formular aus einer Vorlage und binde es auf deiner Website ein. Einträge erscheinen dann hier.",
+      "description": "Erstelle ein Formular aus einer Vorlage und binde es auf deiner Website ein. Einträge erscheinen dann hier.",
       "embed": "So bindest du ein Formular ein"
     },
     "create": {

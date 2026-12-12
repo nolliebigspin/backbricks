@@ -10,6 +10,8 @@ Show which modules exist and how to integrate them. The running-bond wall uses s
 
 Make common tasks easy to find on a phone. Use the shared shell with organization and project pickers, project and organization navigation, and account actions. On small screens expose the same navigation in a menu. Use one page header with the title and relevant actions. Give authentication a single focused panel. [Dashboard shell](../apps/web/src/dashboard/shell.tsx)
 
+Keep the dashboard frame mounted across routes. Move focus to the new page, slide the active brick and animate only incoming content. Outgoing records and one-time keys must disappear immediately. Respect reduced motion for navigation, tabs, illustrations and the mobile menu.
+
 ## Shared UI
 
 - Use existing tokens and shadcn primitives from [packages/ui](../packages/ui). Keep brand red for the mark, current location, links and focus. Use graphite for primary actions and reserve destructive styling for destructive actions.

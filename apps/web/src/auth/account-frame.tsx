@@ -8,7 +8,7 @@ import { LanguageSelect } from '../i18n/language-select.tsx';
 export function AccountFrame({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation();
   return (
-    <div className="flex min-h-dvh flex-col bg-muted">
+    <div className="account-frame flex min-h-dvh flex-col bg-muted">
       <header className="mx-auto flex w-full max-w-md items-center justify-between px-4 pt-10 pb-8 sm:pt-16">
         <a href="/" aria-label={t('app.name')}>
           <Logo />

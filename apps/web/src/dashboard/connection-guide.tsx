@@ -1,4 +1,5 @@
 import { Button, SnippetTabs } from '@backbricks/ui';
+import { Link } from '@tanstack/react-router';
 import { Check, Copy, Globe, KeyRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -132,12 +133,13 @@ npx --no-install backbricks doctor`,
             ) : (
               <span className="text-warning">{t('projects.allDomains')}</span>
             )}{' '}
-            <a
+            <Link
               className="text-brand underline underline-offset-4"
-              href={`/projects/${project.id}/settings`}
+              to="/projects/$projectId/settings"
+              params={{ projectId: project.id }}
             >
               {t('dashboard.settings')}
-            </a>
+            </Link>
           </dd>
         </div>
       </dl>

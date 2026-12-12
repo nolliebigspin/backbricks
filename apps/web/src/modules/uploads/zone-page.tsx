@@ -1,5 +1,6 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@backbricks/ui';
 import { useQuery } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { admin } from '../../auth/client.ts';
@@ -35,9 +36,13 @@ export function UploadZonePage({ zoneKey }: { zoneKey: string }) {
       key={`${scope.organizationId}/${scope.projectId}/${zone.data.id}`}
       className="space-y-5"
     >
-      <a className="text-sm underline" href={`/projects/${scope.projectId}/upload-zones`}>
+      <Link
+        className="text-sm underline"
+        to="/projects/$projectId/upload-zones"
+        params={{ projectId: scope.projectId }}
+      >
         {t('uploads.zones')}
-      </a>
+      </Link>
       <h1 className="break-words text-2xl font-semibold">{zone.data.name}</h1>
       <Tabs defaultValue="files">
         <TabsList aria-label={t('uploads.zoneSections')}>

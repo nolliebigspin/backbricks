@@ -7,6 +7,7 @@ import {
   type DataTableColumn,
 } from '@backbricks/ui';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,6 +15,7 @@ import { admin } from '../../auth/client.ts';
 import { canManage, useTenant } from '../../dashboard/context.tsx';
 import { dateFilter } from '../../dashboard/date-filter.ts';
 import { Feedback, unwrap, useAction } from '../../dashboard/feedback.tsx';
+import { moduleIcons } from '../../dashboard/nav-link.tsx';
 import { useOperationalModules } from '../../dashboard/operational-modules.ts';
 import { isProcessingFile, uploadsError, useUploadsScope, type FileItem } from './api.ts';
 import { FileSize, FileStatus } from './file-access.tsx';
@@ -191,7 +193,11 @@ function ScopedFiles({ zoneId, initialFile }: { zoneId?: string; initialFile?: s
       ) : files.isError ? (
         <Feedback error={uploadsError(files.error)} />
       ) : rows.length === 0 ? (
-        <EmptyState title={t('uploads.empty')} description={t('uploads.emptyHint')} />
+        <EmptyState
+          icon={moduleIcons.uploads}
+          title={t('uploads.empty')}
+          description={t('uploads.emptyHint')}
+        />
       ) : grid ? (
         <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {rows.map((file) => (
@@ -307,8 +313,12 @@ function ZonesLink() {
   const { t } = useTranslation();
   const scope = useUploadsScope();
   return (
-    <a className="text-sm underline" href={`/projects/${scope.projectId}/upload-zones`}>
+    <Link
+      className="text-sm underline"
+      to="/projects/$projectId/upload-zones"
+      params={{ projectId: scope.projectId }}
+    >
       {t('uploads.zones')}
-    </a>
+    </Link>
   );
 }

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { TenantContext, type Tenant } from '../src/dashboard/context.tsx';
 import { ProjectContext } from '../src/dashboard/project-shell.tsx';
 import type { Project } from '../src/dashboard/projects.ts';
+import { TestRouter } from './test-router.tsx';
 
 export const testProject: Project = {
   id: 'prj_test',
@@ -44,11 +45,13 @@ export function moduleView(
   const queries = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   function tree(project = testProject) {
     return (
-      <QueryClientProvider client={queries}>
-        <TenantContext value={{ organizationId: project.organizationId, role }}>
-          <ProjectContext value={project}>{content}</ProjectContext>
-        </TenantContext>
-      </QueryClientProvider>
+      <TestRouter>
+        <QueryClientProvider client={queries}>
+          <TenantContext value={{ organizationId: project.organizationId, role }}>
+            <ProjectContext value={project}>{content}</ProjectContext>
+          </TenantContext>
+        </QueryClientProvider>
+      </TestRouter>
     );
   }
   const view = render(tree());

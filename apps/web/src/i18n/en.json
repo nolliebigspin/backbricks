@@ -83,7 +83,8 @@
     "project": "Project",
     "selectOrganization": "Choose an organization",
     "newOrganization": "New organization",
-    "chooseOrganization": "Choose an organization above, or create one to get started.",
+    "createOrganization": "Create an organization",
+    "chooseOrganization": "Open your team’s projects or create a new organization.",
     "accessLost": "This organization or project is unavailable. Your access may have changed. Choose another organization or contact an owner.",
     "forbidden": "Only owners and administrators can change these settings.",
     "navigation": "Organization navigation",
@@ -246,7 +247,7 @@
     },
     "empty": {
       "title": "No forms yet",
-      "description": "Create a form from a template below, then add it to your website. Entries show up here.",
+      "description": "Create a form from a template, then add it to your website. Entries show up here.",
       "embed": "How to add a form to your website"
     },
     "create": {

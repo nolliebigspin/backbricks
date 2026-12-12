@@ -1,11 +1,13 @@
 import { Button, EmptyState, PageHeader, StatusBadge } from '@backbricks/ui';
 import { useQueryClient } from '@tanstack/react-query';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
 import { admin } from '../../auth/client.ts';
 import { ChoiceField, Field, formText } from '../../auth/fields.tsx';
 import { canManage, useTenant } from '../../dashboard/context.tsx';
 import { Feedback, unwrap, useAction } from '../../dashboard/feedback.tsx';
+import { moduleIcons } from '../../dashboard/nav-link.tsx';
 import { useOperationalModules } from '../../dashboard/operational-modules.ts';
 import { templatesFor } from '../templates.ts';
 import { uploadsError, useUploadsScope, useUploadZones } from './api.ts';
@@ -30,28 +32,36 @@ function Zones() {
   const zones = useUploadZones();
   const rows = zones.data?.pages.flatMap((page) => page.data) ?? [];
   return (
-    <section className="space-y-6">
+    <section className="module-list grid gap-6">
       <PageHeader title={t('uploads.zones')}>
-        <a className="text-sm underline" href={`/projects/${scope.projectId}/files`}>
+        <Link
+          className="text-sm underline"
+          to="/projects/$projectId/files"
+          params={{ projectId: scope.projectId }}
+        >
           {t('uploads.allFiles')}
-        </a>
+        </Link>
       </PageHeader>
       {zones.isPending ? (
         <output>{t('common.loading')}</output>
       ) : zones.isError ? (
         <Feedback error={uploadsError(zones.error)} />
       ) : !rows.length ? (
-        <EmptyState title={t('uploads.noZones')} description={t('uploads.zoneIntro')} />
+        <EmptyState
+          icon={moduleIcons.uploads}
+          title={t('uploads.noZones')}
+          description={t('uploads.zoneIntro')}
+        />
       ) : (
         <ul className="divide-y rounded-lg border">
           {rows.map((zone) => (
             <li key={zone.id} className="flex items-center justify-between gap-3 p-4">
-              <a
+              <Link
                 className="break-words font-medium underline"
-                href={zonePath(scope.projectId, zone.key)}
+                to={zonePath(scope.projectId, zone.key)}
               >
                 {zone.name}
-              </a>
+              </Link>
               <StatusBadge tone={zone.status === 'active' ? 'positive' : 'neutral'}>
                 {t(`forms.status.${zone.status}`)}
               </StatusBadge>
@@ -73,6 +83,7 @@ function Zones() {
   );
 }
 export function CreateZone() {
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const scope = useUploadsScope();
   const modules = useOperationalModules();
@@ -83,7 +94,7 @@ export function CreateZone() {
     i18n.language,
   );
   return (
-    <section className="max-w-lg space-y-4">
+    <section className="creation-panel max-w-xl space-y-4">
       <h2 className="text-lg font-semibold">{t('uploads.create')}</h2>
       <p className="text-sm text-muted-foreground">{t('uploads.scanHint')}</p>
       <form
@@ -104,7 +115,7 @@ export function CreateZone() {
               }),
             );
             await client.invalidateQueries({ queryKey: scope.prefix });
-            window.location.assign(zonePath(scope.projectId, result.key));
+            await navigate({ to: zonePath(scope.projectId, result.key) });
           });
         }}
       >

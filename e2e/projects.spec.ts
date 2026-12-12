@@ -73,3 +73,33 @@ test('organization and project isolation, origin settings and mobile navigation'
   await expect(page.getByRole('link', { name: 'Second website' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'First website' })).toHaveCount(0);
 });
+
+test('project navigation keeps the shell, history and mobile menu in sync', async ({ page }) => {
+  await createAccount(page);
+  await createOrganization(page, 'Navigation team');
+  const project = await createProject(page, 'Navigation website');
+  const base = `/projects/${project}`;
+  const documents: string[] = [];
+  page.on('request', (request) => {
+    if (request.isNavigationRequest()) documents.push(request.url());
+  });
+  const nav = page.getByRole('navigation', { name: 'Project navigation' });
+  await nav.getByRole('link', { name: 'Embed' }).click();
+  await expect(page.getByRole('heading', { name: 'Embed', exact: true })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Embed' })).toHaveAttribute('aria-current', 'page');
+  expect(documents).toEqual([]);
+  await page.goBack();
+  await expect(page.getByRole('heading', { name: 'Navigation website' })).toBeVisible();
+  await page.goForward();
+  await expect(page).toHaveURL(`${base}/embed`);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  await menu.click();
+  await nav.getByRole('link', { name: 'Inbox' }).click();
+  await expect(page.getByRole('heading', { name: 'Inbox', exact: true })).toBeVisible();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(nav).toBeHidden();
+  await expect(page.getByRole('main')).toBeFocused();
+  expect(documents).toEqual([]);
+});
