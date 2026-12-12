@@ -26,7 +26,9 @@ If you only need the CLI, run `bun run --cwd packages/cli build` in the checkout
 
 ## Link a website
 
-Ask the project owner for the deployment URL and project ID. Create or request a scoped key using the dashboard's **AI agent** preset and supply it as `BACKBRICKS_SECRET_KEY` in your local environment. The dashboard reveals a new secret only once.
+Open **Embed** in your project. The **TypeScript SDK** tab uses your active publishable key. The **CLI** and **MCP** tabs show commands with the deployment URL and project ID filled in.
+
+Create or request a scoped key using the **Coding agent** preset and supply it as `BACKBRICKS_SECRET_KEY` in your local environment. The dashboard reveals a new secret only once.
 
 ```sh
 npx backbricks init --base-url https://backbricks.example.com --project "$BACKBRICKS_PROJECT_ID"
@@ -46,6 +48,12 @@ npx backbricks doctor --origin https://www.example.com
 ```
 
 If a plan changes existing data destructively, it needs both the corresponding scope and explicit opt-in. Try synthetic values with `test submit forms/contact --data '<json>'`, then submit from the browser to exercise origin checks and required attachments.
+
+## Forget a local login
+
+Run `npx backbricks logout` in a linked site to forget its saved key and the trust fingerprint for environment credentials. This works offline. Outside the site, pass `--base-url` and `--project`. Other projects and dashboard sessions are unaffected.
+
+Unset `BACKBRICKS_SECRET_KEY` separately if you exported it. To revoke the key everywhere, use **Embed → Access keys** in the dashboard.
 
 ## Connect MCP
 

@@ -110,7 +110,7 @@ test('creation responses never enter Query caches and navigation unmounts the re
     </QueryClientProvider>,
   );
   await waitFor(() => expect(screen.getByLabelText('Name')).toBeDefined());
-  expect(screen.getByText(/Secret key · Expired/)).toBeDefined();
+  expect(screen.getByText('Expired').closest('li')?.textContent).toContain('Secret key');
   fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Agent' } });
   fireEvent.change(screen.getByLabelText('Key type'), { target: { value: 'secret' } });
   fireEvent.click(screen.getByLabelText('No expiration'));

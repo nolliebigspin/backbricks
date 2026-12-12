@@ -62,8 +62,15 @@ function apiUrl(base: URL, path: string, publishableKey?: string) {
 export function createTransport(options: ClientOptions): Transport {
   const base = apiBase(options.baseUrl);
   const { publishableKey, secretKey } = options;
-  if (!publishableKey && !secretKey)
-    throw new TypeError('createClient needs a publishableKey or a secretKey.');
+  // JavaScript callers can bypass the union. Only a publishable key may enter a URL.
+  const valid =
+    publishableKey === undefined
+      ? typeof secretKey === 'string' && /^bb_sk_[a-zA-Z0-9]+$/.test(secretKey)
+      : secretKey === undefined &&
+        typeof publishableKey === 'string' &&
+        /^bb_pk_[a-zA-Z0-9]+$/.test(publishableKey);
+  if (!valid)
+    throw new TypeError('Provide exactly one publishableKey (bb_pk_…) or secretKey (bb_sk_…).');
   const send = options.fetch ?? ((url: string, init: RequestInit) => fetch(url, init));
   return {
     publishable: Boolean(publishableKey),
