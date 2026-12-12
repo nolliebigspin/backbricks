@@ -1,10 +1,12 @@
 # Backbricks design
 
-Use the **running bond** identity on the website and dashboard. The brick shape marks the logo, active navigation and the website's module wall. Mortar backgrounds and thin joints frame readable surfaces. Read token values from [shared CSS](../packages/ui/src/styles.css) and rationale in [ADR-0075](adr/0075-running-bond-visual-identity.md).
+Use the **running bond** identity on the website, in the docs and in the dashboard. The brick shape marks the logo, active navigation and the website's module wall. Mortar backgrounds and thin joints frame readable surfaces. Read token values from the [shared palette and typefaces](../packages/ui/src/theme.css) and [app theme](../packages/ui/src/styles.css) and rationale in [ADR-0075](adr/0075-running-bond-visual-identity.md).
 
 ## Website
 
 Show which modules exist and how to integrate them. The running-bond wall uses solid bricks for available modules and outlined bricks for candidates. Organize the page in left-aligned sections with joint lines. Animate the wall once on load and respect reduced motion. [Website source](../apps/www)
+
+The [Starlight theme](../apps/www/src/styles/docs.css) imports only the shared palette and typefaces so Starlight keeps its layout, search and theme selector. Auto follows the system. The embedded API reference follows the reader’s theme. Code examples use the website’s Prism colors in both modes.
 
 ## Dashboard
 

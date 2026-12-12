@@ -1,44 +1,11 @@
 @import '@backbricks/ui/styles.css';
+@import './prism.css';
 
 /* Site files (Astro pages and site-only React sections). */
 @source "../";
 
-/*
- * Code highlighting for <Prism /> (class-based, so it works with the strict CSP).
- * Code blocks are always dark, in both color schemes, so they use their own small palette,
- * tuned for ≥ 4.5 : 1 contrast on the graphite ground. Nothing else uses these values.
- */
-@layer components {
-  .code-block {
-    --code-bg: oklch(0.251 0.01 229.4);
-    --code-fg: oklch(0.937 0.004 150);
-    --code-muted: oklch(0.712 0.014 229);
-    --code-keyword: oklch(0.72 0.14 33);
-    --code-string: oklch(0.8 0.1 150);
-    --code-name: oklch(0.83 0.1 80);
-    background: var(--code-bg);
-    color: var(--code-fg);
-    @apply overflow-x-auto rounded-lg p-5 font-mono text-sm leading-relaxed dark:ring-1 dark:ring-border;
-  }
-  .code-block .token.comment,
-  .code-block .token.prolog,
-  .code-block .token.punctuation,
-  .code-block .token.operator {
-    color: var(--code-muted);
-  }
-  .code-block .token.keyword,
-  .code-block .token.tag,
-  .code-block .token.selector {
-    color: var(--code-keyword);
-  }
-  .code-block .token.string,
-  .code-block .token.attr-value {
-    color: var(--code-string);
-  }
-  .code-block .token.function,
-  .code-block .token.attr-name {
-    color: var(--code-name);
-  }
+.code-block {
+  @apply p-5 dark:ring-1 dark:ring-border;
 }
 
 .hero-copy h1 {

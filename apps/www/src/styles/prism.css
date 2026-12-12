@@ -1,0 +1,39 @@
+/*
+ * Code highlighting for <Prism /> (class-based, so it works with the strict CSP).
+ * Code blocks are always dark, in both color schemes, so they use their own small palette,
+ * tuned for ≥ 4.5 : 1 contrast on the graphite ground. Nothing else uses these values.
+ */
+:is(.code-block, .sl-markdown-content pre:not(.not-content *)) {
+  --code-bg: oklch(0.251 0.01 229.4);
+  --code-fg: oklch(0.937 0.004 150);
+  --code-muted: oklch(0.712 0.014 229);
+  --code-keyword: oklch(0.72 0.14 33);
+  --code-string: oklch(0.8 0.1 150);
+  --code-name: oklch(0.83 0.1 80);
+  background: var(--code-bg);
+  color: var(--code-fg);
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  font-family: var(--bb-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.625;
+  & .token.comment,
+  & .token.prolog,
+  & .token.punctuation,
+  & .token.operator {
+    color: var(--code-muted);
+  }
+  & .token.keyword,
+  & .token.tag,
+  & .token.selector {
+    color: var(--code-keyword);
+  }
+  & .token.string,
+  & .token.attr-value {
+    color: var(--code-string);
+  }
+  & .token.function,
+  & .token.attr-name {
+    color: var(--code-name);
+  }
+}

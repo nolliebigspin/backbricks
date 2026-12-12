@@ -10,7 +10,7 @@ Both UIs used the stock shadcn neutral theme with Geist and a brick accent. The 
 
 ## Decision
 
-Adopt one visual language, **"Running bond"**, for every Backbricks surface, documented in [DESIGN.md](../DESIGN.md) with values only in `packages/ui/src/styles.css`.
+Adopt one visual language, **"Running bond"**, for every Backbricks surface, documented in [DESIGN.md](../DESIGN.md) with shared colors and typefaces in `packages/ui/src/theme.css` and app tokens in `packages/ui/src/styles.css`.
 
 - **Palette:** cool mortar ground, white surfaces, graphite ink, one fired-brick red used as a signal (brand, current page, focus), plus moss/ochre status tones. Dark mode follows `prefers-color-scheme`; there is no in-app toggle.
 - **Type:** Bricolage Grotesque for headings, Hanken Grotesk for UI and body, Geist Mono for code, all self-hosted via Fontsource (strict CSP).
