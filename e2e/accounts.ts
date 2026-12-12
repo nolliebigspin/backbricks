@@ -85,9 +85,19 @@ export async function acceptInvitation(
     await page.getByLabel(copy.auth.password, { exact: true }).fill(accountPassword);
     await page.getByRole('button', { name: copy.auth.invitation.submit, exact: true }).click();
     await expect(page.getByRole('button', { name: copy.common.signOut })).toBeVisible();
-    await page
-      .getByLabel(copy.dashboard.organization, { exact: true })
-      .selectOption(organizationId);
+    const organization = page.getByLabel(copy.dashboard.organization, { exact: true });
+    // Changing the active organization reloads the dashboard. A second navigation
+    // from the caller must not race that reload, even when both URLs are "/".
+    if ((await organization.inputValue()) !== organizationId) {
+      await Promise.all([
+        page.waitForEvent('framenavigated', (frame) => frame === page.mainFrame()),
+        organization.selectOption(organizationId),
+      ]);
+    }
+    await expect(organization).toHaveValue(organizationId);
+    await expect(
+      page.getByRole('heading', { name: copy.dashboard.projects, exact: true }),
+    ).toBeVisible();
     return { context, page };
   } catch (error) {
     await context.close();
