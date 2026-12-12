@@ -19,7 +19,9 @@ try {
 }
 ```
 
-- **Publishable keys** belong in website code. The SDK fetches a proof-of-work challenge and solves it before each submission (WebCrypto; fast in browsers and Bun, a few seconds on Node).
+Pass exactly one key to `createClient`. It throws a `TypeError` before sending a request if the key has the wrong format or both options are set.
+
+- **Publishable keys** (`bb_pk_…`) belong in website code. The SDK fetches a proof-of-work challenge and solves it before each submission (WebCrypto; fast in browsers and Bun, a few seconds on Node).
 - **Secret keys** (`secretKey: process.env.BACKBRICKS_SECRET_KEY`) are for your server only and skip proof-of-work. The server rejects them from websites.
 - `forms.submit(key, data, { idempotencyKey, honeypot, signal })` returns `{ id }`, or `{ accepted: true }` when the server dropped the entry as spam.
 - Server, network and upload failures throw `BackbricksError` with `code`, `status`, `fieldErrors` and `requestId` (`network_error` when no response arrived).
