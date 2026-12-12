@@ -119,7 +119,7 @@
       "description": "Erstelle einen Schlüssel mit begrenztem Zugriff für deinen Agenten. Stelle ihn lokal als BACKBRICKS_SECRET_KEY bereit.",
       "origin": "Trage vor dem Test die genaue Adresse deiner Website in den Projekteinstellungen ein.",
       "copy": "Prompt für den Agenten kopieren",
-      "prompt": "Integriere Backbricks für das Projekt {{project}} unter {{api}}. Lies BACKBRICKS_SECRET_KEY aus der lokalen Umgebung. Führe npx backbricks init --base-url {{api}} --project {{project}} und danach npx backbricks docs --agent aus. Der geheime Schlüssel gehört weder in den Browsercode noch ins Repository."
+      "prompt": "Integriere Backbricks für das Projekt {{project}}. Lies BACKBRICKS_SECRET_KEY aus der lokalen Umgebung. Führe mit der lokal installierten CLI {{command}} und danach npx --no-install backbricks docs --agent aus. Halte den geheimen Schlüssel aus Browsercode und Repository-Dateien heraus."
     },
     "title": "Zugriffsschlüssel",
     "kind": "Schlüsseltyp",
@@ -156,6 +156,19 @@
         "title": "Datenzugriff",
         "description": "Erlaubt ausdrücklich das Lesen und Bearbeiten persönlicher Datensätze sowie das Lesen der Nutzung. Kein Löschen oder Schlüsselverwaltung. Nur an vertrauenswürdige private Einbindungen weitergeben."
       }
+    },
+    "setup": {
+      "createFirst": "Öffne unten „Schlüssel erstellen“ und wähle „Öffentlicher Schlüssel“, um deinen Code zu erhalten.",
+      "label": "Verbindungsbeispiele",
+      "projectId": "Projekt-ID",
+      "sdk": "TypeScript SDK",
+      "cli": "CLI",
+      "mcp": "MCP",
+      "sdkHint": "Installiere @backbricks/sdk in deiner Website und speichere diesen Code als backbricks.ts. Im Browser darf nur der öffentliche Schlüssel stehen.",
+      "cliHint": "Installiere die backbricks-CLI in deinem Projekt. Setze BACKBRICKS_SECRET_KEY lokal mit einem geheimen Agentenschlüssel. Verbinde und prüfe die Website im Projektverzeichnis.",
+      "mcpHint": "Starte den stdio-Server im Verzeichnis mit der installierten backbricks-CLI. Setze BACKBRICKS_SECRET_KEY in der privaten Umgebung des MCP-Clients.",
+      "copy": "Code kopieren",
+      "blocked": "Kopieren wurde blockiert. Markiere den Text oben und kopiere ihn manuell."
     }
   },
   "roles": {

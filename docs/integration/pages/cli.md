@@ -26,7 +26,9 @@ If you only need the CLI, run `bun run --cwd packages/cli build` in the checkout
 
 ## Link a website
 
-Ask the project owner for the deployment URL and project ID. Create or request a scoped key using the dashboard's **AI agent** preset and supply it as `BACKBRICKS_SECRET_KEY` in your local environment. The dashboard reveals a new secret only once.
+Open **Embed** in your project. The **TypeScript SDK** tab uses your active publishable key. The **CLI** and **MCP** tabs show commands with the deployment URL and project ID filled in.
+
+Create or request a scoped key using the **Coding agent** preset and supply it as `BACKBRICKS_SECRET_KEY` in your local environment. The dashboard reveals a new secret only once.
 
 ```sh
 npx backbricks init --base-url https://backbricks.example.com --project "$BACKBRICKS_PROJECT_ID"

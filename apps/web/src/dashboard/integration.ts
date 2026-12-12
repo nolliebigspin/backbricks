@@ -1,9 +1,13 @@
+import type { AdminOperations } from '@backbricks/sdk/admin';
 import { useQuery } from '@tanstack/react-query';
 
 import { admin } from '../auth/client.ts';
 import { tenantHeaders, useTenant } from './context.tsx';
 import { unwrap } from './feedback.tsx';
 import { useProject } from './project-shell.tsx';
+
+export type Integration =
+  AdminOperations['getProjectIntegration']['responses'][200]['content']['application/json'];
 
 /** API address and active publishable key of the current project, for embed instructions. */
 export function useIntegration() {

@@ -119,7 +119,7 @@
       "description": "Create a scoped key for your agent. Give it to the agent through its local environment as BACKBRICKS_SECRET_KEY.",
       "origin": "Add your site’s exact origin in Project Settings before testing your integration.",
       "copy": "Copy agent prompt",
-      "prompt": "Integrate Backbricks for project {{project}} at {{api}}. Read BACKBRICKS_SECRET_KEY from the local environment. Run npx backbricks init --base-url {{api}} --project {{project}}, then npx backbricks docs --agent. Keep the secret out of browser code and repository files."
+      "prompt": "Integrate Backbricks for project {{project}}. Read BACKBRICKS_SECRET_KEY from the local environment. With the local CLI installed, run {{command}}, then npx --no-install backbricks docs --agent. Keep the secret out of browser code and repository files."
     },
     "title": "Access keys",
     "kind": "Key type",
@@ -137,7 +137,7 @@
     "revoke": "Revoke key",
     "revokeTitle": "Revoke this key?",
     "revokeDescription": "Any integration using this key will stop working immediately. This cannot be undone.",
-    "guidance": "Use a publishable key for your website and a secret key only for private integrations. Allowed websites protect public requests; they do not make a secret key safe to publish.",
+    "guidance": "Use a publishable key on your website. Keep secret keys private, even when you restrict allowed websites.",
     "baseUrl": "API address",
     "noPublicKey": "No active publishable key. Ask an owner or administrator to create one.",
     "noPermission": "Only owners and administrators can create or revoke keys.",
@@ -156,6 +156,19 @@
         "title": "Data access",
         "description": "Explicitly grants reading and editing personal records plus usage reads. No deletion or key management. Share only with a trusted private integration."
       }
+    },
+    "setup": {
+      "createFirst": "Open “Create key” below and choose “Publishable key” to generate your setup code.",
+      "label": "Connection examples",
+      "projectId": "Project ID",
+      "sdk": "TypeScript SDK",
+      "cli": "CLI",
+      "mcp": "MCP",
+      "sdkHint": "Install @backbricks/sdk in your site, then save this as backbricks.ts. Only the publishable key belongs in browser code.",
+      "cliHint": "Install the backbricks CLI in your site. Set BACKBRICKS_SECRET_KEY privately with a coding agent key, then link and check the site from its directory.",
+      "mcpHint": "Start this stdio server from the directory with the backbricks CLI installed. Set BACKBRICKS_SECRET_KEY in the MCP client’s private environment.",
+      "copy": "Copy code",
+      "blocked": "Copying was blocked. Select the text above and copy it manually."
     }
   },
   "roles": {
