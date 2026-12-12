@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 
 import { createAdminClient, type AdminClient } from './admin.ts';
 
-function compileOnly(client: AdminClient) {
+export function compileOnly(client: AdminClient) {
   // @ts-expect-error Project routes require their generated path selector.
   void client.GET('/v1/projects/{projectId}');
   // @ts-expect-error Unknown operations cannot bypass the generated API contract.
@@ -10,7 +10,6 @@ function compileOnly(client: AdminClient) {
   // @ts-expect-error Project names are strings in the source contract.
   void client.POST('/v1/projects', { body: { name: 42, slug: 'fixture' } });
 }
-void compileOnly;
 
 test('the admin client applies request options and preserves typed structured errors over HTTP', async () => {
   const server = Bun.serve({

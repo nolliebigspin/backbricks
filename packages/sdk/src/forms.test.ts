@@ -12,14 +12,13 @@ declare module '@backbricks/sdk' {
   }
 }
 
-function compileOnly(client: ReturnType<typeof createClient>) {
+export function compileOnly(client: ReturnType<typeof createClient>) {
   void client.forms.submit('typed', { name: 'Ada', privacy: true });
   // @ts-expect-error Generated form types reject missing required fields.
   void client.forms.submit('typed', { name: 'Ada' });
   // Forms without generated types accept any values.
   void client.forms.submit('untyped', { anything: 1 });
 }
-void compileOnly;
 
 test('solutions verify with the server library (ALTCHA v2, SHA-256)', async () => {
   const challenge = await createChallenge({
