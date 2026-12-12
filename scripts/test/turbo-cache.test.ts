@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
@@ -86,7 +86,7 @@ test('Turbo sees dependency/shared-helper changes and never caches live-service 
       writeFile(join(directory, 'packages/a/src/index.ts'), 'export type Value = string;'),
       writeFile(join(directory, 'packages/b/src/index.ts'), 'export {};'),
       writeFile(join(directory, 'scripts/test/shared.ts'), 'export const shared = 1;'),
-      writeFile(join(directory, 'turbo.json'), await readFile(join(root, 'turbo.json'), 'utf8')),
+      copyFile(join(root, 'turbo.json'), join(directory, 'turbo.json')),
     ]);
     await run([process.execPath, 'install', '--ignore-scripts']);
     await run(['git', 'init', '-q']);
