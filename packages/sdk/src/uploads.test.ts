@@ -9,7 +9,7 @@ declare module '@backbricks/sdk' {
     'upload-zones/typed-cv': { name: string; size: number; type: 'application/pdf' };
   }
 }
-function compileOnly(client: ReturnType<typeof createClient>) {
+export function compileOnly(client: ReturnType<typeof createClient>) {
   void client.uploads.upload('typed-cv', new Blob(['%PDF'], { type: 'application/pdf' }), {
     name: 'cv.pdf',
     type: 'application/pdf',
@@ -17,7 +17,6 @@ function compileOnly(client: ReturnType<typeof createClient>) {
   // @ts-expect-error Generated upload declarations restrict explicit MIME choices.
   void client.uploads.upload('typed-cv', new Blob(['x']), { name: 'x.html', type: 'text/html' });
 }
-void compileOnly;
 async function failure(promise: Promise<unknown>) {
   try {
     await promise;

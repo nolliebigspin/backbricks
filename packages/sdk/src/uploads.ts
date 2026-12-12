@@ -56,20 +56,18 @@ function rejectDropped(value: unknown) {
 }
 function isIntent(value: unknown): value is Intent {
   if (typeof value !== 'object' || value === null) return false;
-  if (
-    !(
-      'fileId' in value &&
-      typeof value.fileId === 'string' &&
-      'uploadToken' in value &&
-      typeof value.uploadToken === 'string' &&
-      'uploadUrl' in value &&
-      typeof value.uploadUrl === 'string' &&
-      'headers' in value &&
-      typeof value.headers === 'object' &&
-      value.headers !== null &&
-      !Array.isArray(value.headers)
-    )
-  )
+  if (!(
+    'fileId' in value &&
+    typeof value.fileId === 'string' &&
+    'uploadToken' in value &&
+    typeof value.uploadToken === 'string' &&
+    'uploadUrl' in value &&
+    typeof value.uploadUrl === 'string' &&
+    'headers' in value &&
+    typeof value.headers === 'object' &&
+    value.headers !== null &&
+    !Array.isArray(value.headers)
+  ))
     return false;
   try {
     const url = new URL(value.uploadUrl);
