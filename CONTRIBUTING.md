@@ -24,7 +24,7 @@ Run `mise run codegraph -- init` to create a local index. With an existing index
 
 Branch from `main` and keep each PR focused. Use [Conventional Commits](https://www.conventionalcommits.org/) with the task or issue ID. Sign off every commit with `git commit -s` under your own identity to certify the [Developer Certificate of Origin](https://developercertificate.org/). The commit hook and CI check the sign-off. The pre-push hook runs affected checks. Fill in the PR template and wait for green CI before merge.
 
-If you use a coding agent, review and understand every line before sign-off, and disclose the tool in the PR. Review changes to agent instructions, tool configs, setup scripts, Git hooks and workflows before loading or executing them. [.github/CODEOWNERS](.github/CODEOWNERS)
+If you use a coding agent, disclose the tool in the PR and review and understand every line before merging. Review changes to agent instructions, tool configs, setup scripts, Git hooks and workflows before loading or executing them. [.github/CODEOWNERS](.github/CODEOWNERS)
 
 ## Releasing (maintainers)
 
