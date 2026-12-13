@@ -2,3 +2,247 @@
 
 /* Dashboard files. */
 @source "./";
+
+.dashboard-frame,
+.account-frame {
+  --lift-shadow: 0 6px 18px -10px color-mix(in srgb, var(--foreground) 22%, transparent);
+  --sheet: color-mix(in srgb, var(--muted) 46%, var(--background));
+  --dots: radial-gradient(var(--border) 0.85px, transparent 1px);
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.account-frame {
+  background-image:
+    radial-gradient(ellipse at center, var(--muted) 16%, transparent 80%), var(--dots);
+  background-size:
+    auto,
+    18px 18px;
+}
+.dashboard-content {
+  outline: none;
+  min-height: 100dvh;
+  background: linear-gradient(var(--sheet), var(--background) 24rem);
+}
+.dashboard-content [data-slot='page-header'] h1 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.023em;
+  overflow-wrap: anywhere;
+}
+.dashboard-sidebar {
+  background: color-mix(in srgb, var(--sidebar) 66%, var(--background));
+}
+.dashboard-sidebar label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+.dashboard-sidebar select {
+  background: var(--background);
+  height: 2.35rem;
+  font-weight: 550;
+  box-shadow: 0 1px 2px #00000008;
+}
+.dashboard-link:not([aria-current='page']) .nav-brick {
+  visibility: hidden;
+}
+.dashboard-link[aria-current='page'] svg {
+  color: var(--brand);
+}
+.welcome-panel {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 75dvh;
+  text-align: center;
+  gap: 1rem;
+}
+.module-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.project-tile,
+.dashboard-content details,
+.creation-panel {
+  box-shadow:
+    0 2px 4px #00000005,
+    0 1px 1px #00000004;
+}
+.tile-icon,
+[data-slot='empty-icon'] {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  flex-shrink: 0;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--brand) 8%, var(--card));
+  color: var(--brand);
+}
+.tile-icon svg,
+[data-slot='empty-icon'] svg {
+  stroke-width: 1.7;
+}
+.project-tile:is(:hover, :focus-visible) {
+  box-shadow: var(--lift-shadow);
+  border-color: color-mix(in srgb, var(--brand) 45%, var(--border));
+}
+.dashboard-content [data-slot='empty-state'] {
+  background-image:
+    radial-gradient(ellipse closest-side, var(--background) 60%, transparent 138%), var(--dots);
+  background-size:
+    auto,
+    16px 16px;
+  padding-block: 2.5rem;
+  border-radius: 1rem;
+}
+.dashboard-content [data-slot='empty-state'] a {
+  color: var(--brand);
+  font-weight: 550;
+  text-underline-offset: 0.25em;
+}
+[data-slot='empty-icon'] {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 0.5rem;
+  background: none;
+}
+[data-slot='empty-icon']::before,
+[data-slot='empty-icon']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  z-index: -1;
+  background: var(--card);
+  box-shadow: var(--lift-shadow);
+}
+[data-slot='empty-icon']::before {
+  background: var(--muted);
+  transform: translate(-6px, -4px) rotate(-14deg);
+}
+.creation-panel {
+  padding: clamp(1rem, 3vw, 1.75rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+.dashboard-content details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.dashboard-content summary::-webkit-details-marker {
+  display: none;
+}
+.dashboard-content details > summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+.dashboard-content details[open] > summary::after {
+  transform: rotate(225deg);
+}
+@media (width < 64rem) {
+  body:has(.dashboard-sidebar.flex) {
+    overflow: hidden;
+  }
+  .dashboard-content {
+    min-height: calc(100dvh - 3.5rem);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-link,
+  .project-tile,
+  .project-tool,
+  .tile-icon,
+  .tile-arrow,
+  .dashboard-content details > summary::after {
+    transition:
+      transform 0.25s var(--ease-settle),
+      background-color 0.2s,
+      color 0.2s,
+      border-color 0.2s,
+      box-shadow 0.25s;
+  }
+  .dashboard-link:active {
+    transform: scale(0.98);
+  }
+  .project-tile:is(:hover, :focus-visible) {
+    transform: translateY(-3px);
+  }
+  .project-tile:is(:hover, :focus-visible) .tile-icon {
+    transform: rotate(-6deg);
+  }
+  .project-tile:is(:hover, :focus-visible) .tile-arrow {
+    transform: translate(3px, -3px);
+    color: var(--brand);
+  }
+  .project-tool:is(:hover, :focus-visible) .tile-arrow {
+    transform: translateX(4px);
+    color: var(--brand);
+  }
+  .dashboard-content [data-slot='tabs-content'][data-state='active'],
+  .dashboard-content details[open] > :not(summary),
+  .account-frame main,
+  [data-slot='empty-icon'],
+  .module-grid li {
+    animation: surface-in 0.3s var(--ease-settle) backwards;
+  }
+  .module-grid li:nth-child(2) {
+    animation-delay: 0.055s;
+  }
+  .module-grid li:nth-child(3) {
+    animation-delay: 0.11s;
+  }
+  @media (width < 64rem) {
+    .dashboard-sidebar.flex {
+      animation: menu-in 0.24s var(--ease-settle);
+    }
+  }
+  @keyframes surface-in {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateX(-16px);
+    }
+  }
+}
+
+.module-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+.module-list > button {
+  justify-self: start;
+}
+@media (width >= 52rem) {
+  .module-list:has(> :is([data-slot='empty-state'], output)):has(> .creation-panel) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+  .module-list > [data-slot='page-header'] {
+    grid-column: 1 / -1;
+  }
+  .module-list > [data-slot='empty-state'] {
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dashboard-content output {
+    animation: loading-in 0.15s 0.16s backwards;
+  }
+  @keyframes loading-in {
+    from {
+      opacity: 0;
+    }
+  }
+}

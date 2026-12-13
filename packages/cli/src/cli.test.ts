@@ -89,6 +89,41 @@ test('workspace links cannot redirect an ambient credential and CLI parse errors
   });
 });
 
+test('logout forgets only the linked credential and its trust fingerprint, even offline', async () => {
+  await directory(async (cwd) => {
+    const secret = 'bb_sk_fixture';
+    const other = 'bb_sk_other';
+    const baseUrl = 'https://fixture.invalid';
+    const selected = JSON.stringify([baseUrl, project]);
+    const retained = JSON.stringify(['https://other.invalid', project]);
+    const credentials = join(cwd, 'auth', 'credentials');
+    await mkdir(join(cwd, 'auth'));
+    await mkdir(join(cwd, '.backbricks'));
+    await writeFile(join(cwd, '.backbricks', 'target.json'), JSON.stringify({ baseUrl, project }));
+    await writeFile(
+      credentials,
+      JSON.stringify({
+        [selected]: { secret, fingerprint: createHash('sha256').update(secret).digest('hex') },
+        [retained]: { secret: other },
+      }),
+      { mode: 0o600 },
+    );
+    const env = { BACKBRICKS_SECRET_KEY: secret };
+    const result = await cli(cwd, ['logout', '--json'], env);
+    expect(result.status).toBe(0);
+    expect(JSON.parse(result.stdout)).toEqual({ project, removed: true });
+    expect(result.stderr).toBe('');
+    expect(JSON.parse(await readFile(credentials, 'utf8'))).toEqual({
+      [retained]: { secret: other },
+    });
+    expect((await stat(credentials)).mode & 0o777).toBe(0o600);
+    const again = await cli(cwd, ['logout', '--json']);
+    expect(JSON.parse(again.stdout)).toEqual({ project, removed: false });
+    const denied = await cli(cwd, ['doctor', '--json'], env);
+    expect(JSON.parse(denied.stdout)).toMatchObject({ code: 'untrusted_credential_target' });
+  });
+});
+
 test('links a site and applies exactly the approved plan', async () => {
   await directory(async (cwd) => {
     const secret = `bb_sk_${'s'.repeat(32)}`;

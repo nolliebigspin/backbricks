@@ -78,11 +78,11 @@ Test behavior at public entry points. Use real Compose services and isolated fix
 
 ## 8. Git
 
-Use a feature or docs branch from protected `main`. Use Conventional Commits with a task/issue reference and DCO sign-off after human review. Keep hooks active and require green CI for PRs. Push or open PRs when asked. Preserve published history. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Use a feature or docs branch from protected `main`. Use Conventional Commits with a task/issue reference and DCO sign-off. Require human review before merge. Keep hooks active and require green CI for PRs. Push or open PRs when asked. Preserve published history. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 9. Milestones
 
-Plan 2–6 h tasks with dependencies and observable acceptance criteria. Record unresolved choices in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), architectural choices in ADRs, and confirm changes to invariants or key decisions before implementation. Execute approved tasks in plan order. Verify and record one task at a time, use focused signed-off commits after human review, and record milestone acceptance in `docs/progress/`. Resume at the next unblocked task. Formal phase review runs in a separate session and changes no code.
+Plan 2–6 h tasks with dependencies and observable acceptance criteria. Record unresolved choices in [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md), architectural choices in ADRs, and confirm changes to invariants or key decisions before implementation. Execute approved tasks in plan order. Verify and record one task at a time, use focused signed-off commits, and record milestone acceptance in `docs/progress/`. Resume at the next unblocked task. Formal phase review runs in a separate session and changes no code.
 
 ## 10. Scope
 

@@ -18,6 +18,7 @@ import { frameworks, initialize, type Framework } from './project-files.ts';
 import { explicitBase, signIn, signOut } from './session.ts';
 import {
   assertCredentialTarget,
+  forgetCredential,
   isSecret,
   readSecret,
   resolveTarget,
@@ -96,6 +97,16 @@ async function main(args: string[]) {
       await integration(selected, credential);
       await saveSecret(selected, credential);
       report({ project: selected.project, stored: true });
+    });
+
+  program
+    .command('logout')
+    .description(
+      'Forget the local key and environment trust for this project without revoking the key',
+    )
+    .action(async () => {
+      const selected = await target();
+      report({ project: selected.project, removed: await forgetCredential(selected) });
     });
 
   registerAdmin(program, { root, options, report, confirm });

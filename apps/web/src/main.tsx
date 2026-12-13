@@ -7,7 +7,7 @@ import { createRoot } from 'react-dom/client';
 import { initialLanguage, initI18n } from './i18n/index.ts';
 import { routeTree } from './routeTree.gen.ts';
 
-const router = createRouter({ routeTree });
+const router = createRouter({ routeTree, defaultPreload: 'intent', scrollRestoration: true });
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
 declare module '@tanstack/react-router' {

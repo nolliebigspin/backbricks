@@ -3,6 +3,7 @@ import { afterEach, expect, test } from 'bun:test';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 
+import { TestRouter } from '../../../test/test-router.tsx';
 import { TenantContext, type Tenant } from '../../dashboard/context.tsx';
 import { ProjectContext } from '../../dashboard/project-shell.tsx';
 import type { Project } from '../../dashboard/projects.ts';
@@ -132,13 +133,15 @@ function mount(
   );
   const queries = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
-    <QueryClientProvider client={queries}>
-      <TenantContext value={{ organizationId: 'org_test', role }}>
-        <ProjectContext value={project}>
-          {ui === 'fields' ? <FieldsTab form={form} /> : <EmbedTab form={form} />}
-        </ProjectContext>
-      </TenantContext>
-    </QueryClientProvider>,
+    <TestRouter>
+      <QueryClientProvider client={queries}>
+        <TenantContext value={{ organizationId: 'org_test', role }}>
+          <ProjectContext value={project}>
+            {ui === 'fields' ? <FieldsTab form={form} /> : <EmbedTab form={form} />}
+          </ProjectContext>
+        </TenantContext>
+      </QueryClientProvider>
+    </TestRouter>,
   );
   return calls;
 }

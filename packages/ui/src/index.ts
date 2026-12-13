@@ -36,3 +36,4 @@ export { FieldListEditor, type FieldListEditorLabels } from '#components/field-l
 export { formatBytes } from '#lib/format-bytes';
 export { BrickMarker, Logo, LogoMark } from '#components/logo';
 export { PageHeader } from '#components/page-header';
+export { BrickStack } from '#components/brick-stack';

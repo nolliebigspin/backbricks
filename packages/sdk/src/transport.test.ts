@@ -2,6 +2,25 @@ import { expect, test } from 'bun:test';
 
 import { createClient } from './index.ts';
 
+test('rejects misplaced or ambiguous credentials before constructing a request', () => {
+  const secretKey = 'bb_sk_private';
+  const publishableKey = 'bb_pk_public';
+  for (const credentials of [
+    { publishableKey: secretKey },
+    { publishableKey: ' ' + secretKey },
+    { secretKey: publishableKey },
+    { publishableKey, secretKey },
+  ]) {
+    // JavaScript callers and environment variables can bypass the TypeScript union.
+    const build = () =>
+      // @ts-expect-error Exercise the runtime guard for multiple credentials.
+      createClient({ baseUrl: 'https://fixture.invalid', ...credentials });
+    expect(build).toThrow(TypeError);
+    expect(build).toThrow(/publishableKey.*secretKey/);
+    expect(build).not.toThrow(new RegExp(secretKey));
+  }
+});
+
 test('retries a transient read once and handles an empty response', async () => {
   let calls = 0;
   const sdk = createClient({

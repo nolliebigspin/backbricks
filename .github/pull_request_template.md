@@ -13,4 +13,6 @@
 
 ## AI assistance
 
-- [ ] An AI coding agent wrote part of this change (tool: <!-- e.g. Claude Code, Codex, Cursor -->), and I reviewed and understand every line (see CONTRIBUTING.md, "AI-assisted contributions")
+Coding agent used, if any: <!-- e.g. Codex -->
+
+- [ ] Before merge, I reviewed and understand every line of any AI-assisted changes.

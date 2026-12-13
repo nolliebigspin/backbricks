@@ -110,7 +110,10 @@ export async function readSecret(target: Target, required = true) {
   return undefined;
 }
 
-async function updateCredentials(target: Target, secret: string, store: boolean) {
+async function updateCredentials(
+  target: Target,
+  change: { secret: string; store: boolean } | 'remove',
+) {
   const { path, key } = credentialLocation(target);
   const directory = environment().directory;
   await mkdir(directory, { recursive: true, mode: 0o700 });
@@ -118,15 +121,20 @@ async function updateCredentials(target: Target, secret: string, store: boolean)
   const lockPath = `${path}.lock`;
   const lock = await open(lockPath, 'wx', 0o600);
   try {
-    const values = asRecord(readJson(await optionalText(path, true)));
-    const previous = asRecord(values?.[key]);
-    await atomicText(
-      path,
-      jsonText({
-        ...values,
-        [key]: { ...previous, fingerprint: fingerprint(secret), ...(store ? { secret } : {}) },
-      }),
-    );
+    const values = asRecord(readJson(await optionalText(path, true))) ?? {};
+    if (change === 'remove') {
+      if (!Object.hasOwn(values, key)) return false;
+      delete values[key];
+    } else {
+      const { secret, store } = change;
+      values[key] = {
+        ...asRecord(values[key]),
+        fingerprint: fingerprint(secret),
+        ...(store ? { secret } : {}),
+      };
+    }
+    await atomicText(path, jsonText(values));
+    return true;
   } finally {
     await lock.close();
     await unlink(lockPath);
@@ -134,9 +142,13 @@ async function updateCredentials(target: Target, secret: string, store: boolean)
 }
 
 export const saveSecret = (target: Target, secret: string) =>
-  updateCredentials(target, secret, true);
+  updateCredentials(target, { secret, store: true });
+
+/** Forget this project's local login and environment trust without revoking the key. */
+export const forgetCredential = (target: Target) => updateCredentials(target, 'remove');
 
 export async function trustEnvironmentCredential(target: Target) {
   const secret = environment().secret;
-  if (target.explicitBase && isSecret(secret)) await updateCredentials(target, secret, false);
+  if (target.explicitBase && isSecret(secret))
+    await updateCredentials(target, { secret, store: false });
 }

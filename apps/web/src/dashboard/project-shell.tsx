@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { Outlet } from '@tanstack/react-router';
+import { Outlet, useNavigate } from '@tanstack/react-router';
+import { CodeXml, LayoutDashboard, Settings2 } from 'lucide-react';
 import { createContext, useContext } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -8,7 +9,7 @@ import { accountError } from '../auth/navigation.ts';
 import { moduleNavigation } from '../modules/registry.ts';
 import { useTenant } from './context.tsx';
 import { Feedback } from './feedback.tsx';
-import { NavLink, NavSection } from './nav-link.tsx';
+import { moduleIcons, NavLink, NavSection } from './nav-link.tsx';
 import { useOperationalModules } from './operational-modules.ts';
 import { readProject, useProjects, type Project } from './projects.ts';
 
@@ -35,7 +36,7 @@ export function ProjectShell({ projectId }: { projectId: string }) {
   if (project.isPending) return <output>{t('common.loading')}</output>;
   if (project.isError) return <Feedback error={accountError(project.error)} />;
   return (
-    <ProjectContext value={project.data}>
+    <ProjectContext key={projectId} value={project.data}>
       <Outlet />
     </ProjectContext>
   );
@@ -44,6 +45,7 @@ export function ProjectShell({ projectId }: { projectId: string }) {
 /** Project picker and the project's pages, rendered in the dashboard sidebar. */
 export function ProjectNavigation({ projectId }: { projectId: string }) {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const projects = useProjects();
   const project = useProjectQuery(projectId);
   const modules = useOperationalModules();
@@ -55,7 +57,9 @@ export function ProjectNavigation({ projectId }: { projectId: string }) {
         <ChoiceField
           label={t('dashboard.project')}
           value={projectId}
-          onChange={(e) => window.location.assign(`/projects/${e.target.value}`)}
+          onChange={(e) =>
+            void navigate({ to: '/projects/$projectId', params: { projectId: e.target.value } })
+          }
           className="w-full"
         >
           {!options.some((item) => item.id === projectId) && (
@@ -69,16 +73,20 @@ export function ProjectNavigation({ projectId }: { projectId: string }) {
         </ChoiceField>
       </div>
       <NavSection label={t('dashboard.projectNavigation')}>
-        <NavLink href={base} exact>
+        <NavLink href={base} icon={LayoutDashboard} exact>
           {t('dashboard.overview')}
         </NavLink>
         {moduleNavigation(projectId, modules.data ?? []).map((item) => (
-          <NavLink key={item.type} href={item.href}>
+          <NavLink key={item.type} icon={moduleIcons[item.type]} href={item.href}>
             {t(item.labelKey)}
           </NavLink>
         ))}
-        <NavLink href={`${base}/embed`}>{t('dashboard.embed')}</NavLink>
-        <NavLink href={`${base}/settings`}>{t('dashboard.settings')}</NavLink>
+        <NavLink icon={CodeXml} href={`${base}/embed`}>
+          {t('dashboard.embed')}
+        </NavLink>
+        <NavLink icon={Settings2} href={`${base}/settings`}>
+          {t('dashboard.settings')}
+        </NavLink>
       </NavSection>
     </div>
   );

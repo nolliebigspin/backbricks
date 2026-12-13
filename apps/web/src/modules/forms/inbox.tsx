@@ -1,5 +1,6 @@
 import { Button, EmptyState, PageHeader, StatusBadge } from '@backbricks/ui';
 import { useQueryClient } from '@tanstack/react-query';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,6 +8,7 @@ import { admin } from '../../auth/client.ts';
 import { ChoiceField, Field, formText } from '../../auth/fields.tsx';
 import { canManage, useTenant } from '../../dashboard/context.tsx';
 import { Feedback, unwrap } from '../../dashboard/feedback.tsx';
+import { moduleIcons } from '../../dashboard/nav-link.tsx';
 import { useOperationalModules } from '../../dashboard/operational-modules.ts';
 import { templatesFor } from '../templates.ts';
 import { formsError, useFormSummary, useForms, useFormsScope, type FormInstance } from './api.ts';
@@ -23,17 +25,25 @@ export function FormsInbox() {
   const forms = useForms();
   const rows = forms.data?.pages.flatMap((page) => page.data) ?? [];
   return (
-    <div className="space-y-6">
-      <PageHeader title={t('forms.inbox')} />
+    <div className="module-list grid gap-6">
+      <PageHeader title={t('forms.inbox')} description={t('forms.summary')} />
       {forms.isPending ? (
         <output>{t('common.loading')}</output>
       ) : forms.isError ? (
         <Feedback error={formsError(forms.error)} />
       ) : rows.length === 0 ? (
-        <EmptyState title={t('forms.empty.title')} description={t('forms.empty.description')}>
-          <a className="underline" href={`/projects/${scope.projectId}/embed`}>
+        <EmptyState
+          icon={moduleIcons.forms}
+          title={t('forms.empty.title')}
+          description={t('forms.empty.description')}
+        >
+          <Link
+            className="underline"
+            to="/projects/$projectId/embed"
+            params={{ projectId: scope.projectId }}
+          >
             {t('forms.empty.embed')}
-          </a>
+          </Link>
         </EmptyState>
       ) : (
         <ul className="divide-y rounded-lg border bg-background">
@@ -59,9 +69,12 @@ function FormRow({ form }: { form: FormInstance }) {
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 p-4">
       <div className="min-w-0 space-y-1">
-        <a className="break-words font-medium underline" href={formPath(scope.projectId, form.key)}>
+        <Link
+          className="break-words font-medium underline"
+          to={formPath(scope.projectId, form.key)}
+        >
           {form.name}
-        </a>
+        </Link>
         <p className="text-sm text-muted-foreground">
           {summary.data
             ? t('forms.counts', { total: summary.data.total, unread: summary.data.unread })
@@ -76,6 +89,7 @@ function FormRow({ form }: { form: FormInstance }) {
 }
 
 function CreateForm() {
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const scope = useFormsScope();
   const client = useQueryClient();
@@ -87,7 +101,7 @@ function CreateForm() {
     i18n.language,
   );
   return (
-    <section className="max-w-lg space-y-4">
+    <section className="creation-panel max-w-xl space-y-4">
       <h2 className="text-lg font-semibold">{t('forms.create.title')}</h2>
       <form
         className="space-y-4"
@@ -112,7 +126,7 @@ function CreateForm() {
                 }),
               );
               await client.invalidateQueries({ queryKey: scope.prefix });
-              window.location.assign(formPath(scope.projectId, key));
+              await navigate({ to: formPath(scope.projectId, key) });
             } catch (cause) {
               setError(formsError(cause, 'forms.errors.keyTaken'));
             } finally {

@@ -43,6 +43,37 @@ for (const language of ['en', 'de'] as const) {
       .getByRole('dialog')
       .getByRole('button', { name: copy.common.close, exact: true })
       .click();
+    const panel = page.getByRole('tabpanel');
+    await expect(panel.locator('code')).toContainText(publicToken);
+    await expect(panel.locator('code')).not.toContainText(token);
+    await page.evaluate(
+      'Object.defineProperty(navigator, "clipboard", { value: {writeText: async (text) => { globalThis.copiedCode = text; }}, configurable: true })',
+    );
+    await panel.getByRole('button', { name: copy.keys.setup.copy }).click();
+    await expect(panel.getByRole('status')).toContainText(copy.common.copied);
+    expect(await page.evaluate('globalThis.copiedCode')).toBe(
+      await panel.locator('code').textContent(),
+    );
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+    async function checkCommand(tab: 'cli' | 'mcp') {
+      await page.getByRole('tab', { name: copy.keys.setup[tab] }).click();
+      await expect(panel.locator('code')).toContainText(projectId);
+      await expect(panel.locator('code')).toContainText(
+        tab === 'cli' ? 'backbricks init' : 'backbricks mcp',
+      );
+      await expect(panel.locator('code')).not.toContainText('bb_sk_');
+      expect(await page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')).toBe(
+        true,
+      );
+    }
+    await checkCommand('cli');
+    await checkCommand('mcp');
+    await page.evaluate('Object.defineProperty(navigator, "clipboard", { value: undefined })');
+    await panel.getByRole('button', { name: copy.keys.setup.copy }).click();
+    await expect(panel.getByRole('alert')).toContainText(copy.keys.setup.blocked);
+    await page.getByRole('tab', { name: copy.keys.setup.sdk }).click();
+    await page.setViewportSize({ width: 1280, height: 900 });
     const publicHeaders = {
       authorization: `Bearer ${publicToken}`,
       origin: 'https://example.test',
@@ -66,6 +97,8 @@ for (const language of ['en', 'de'] as const) {
     await publicRow.getByRole('button', { name: copy.keys.revoke }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: copy.keys.revoke }).click();
     await expect(publicRow).toContainText(copy.keys.revoked);
+    await expect(panel).toContainText(copy.keys.setup.createFirst);
+    await expect(panel.getByRole('button', { name: copy.keys.setup.copy })).toHaveCount(0);
     expect((await request.get('/v1/public/challenge', { headers: publicHeaders })).status()).toBe(
       404,
     );

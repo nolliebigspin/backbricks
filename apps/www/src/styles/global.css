@@ -1,42 +1,69 @@
 @import '@backbricks/ui/styles.css';
+@import './prism.css';
 
 /* Site files (Astro pages and site-only React sections). */
 @source "../";
 
-/*
- * Code highlighting for <Prism /> (class-based, so it works with the strict CSP).
- * Code blocks are always dark, in both color schemes, so they use their own small palette,
- * tuned for ≥ 4.5 : 1 contrast on the graphite ground. Nothing else uses these values.
- */
-@layer components {
-  .code-block {
-    --code-bg: oklch(0.251 0.01 229.4);
-    --code-fg: oklch(0.937 0.004 150);
-    --code-muted: oklch(0.712 0.014 229);
-    --code-keyword: oklch(0.72 0.14 33);
-    --code-string: oklch(0.8 0.1 150);
-    --code-name: oklch(0.83 0.1 80);
-    background: var(--code-bg);
-    color: var(--code-fg);
-    @apply overflow-x-auto rounded-lg p-5 font-mono text-sm leading-relaxed dark:ring-1 dark:ring-border;
+.code-block {
+  @apply p-5 dark:ring-1 dark:ring-border;
+}
+
+.hero-copy h1 {
+  font-size: clamp(3.25rem, 6.1vw, 4.7rem);
+  line-height: 0.98;
+  letter-spacing: -0.021em;
+}
+.wall-link {
+  box-shadow:
+    inset 0 -4px 0 #0002,
+    inset 0 1px 0 #fff3;
+}
+.wall-link a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.wall-link:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
-  .code-block .token.comment,
-  .code-block .token.prolog,
-  .code-block .token.punctuation,
-  .code-block .token.operator {
-    color: var(--code-muted);
+  .hero-copy > * {
+    animation: copy-enter 0.58s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
-  .code-block .token.keyword,
-  .code-block .token.tag,
-  .code-block .token.selector {
-    color: var(--code-keyword);
+  .hero-copy h1 {
+    animation-delay: 70ms;
   }
-  .code-block .token.string,
-  .code-block .token.attr-value {
-    color: var(--code-string);
+  .hero-copy > div {
+    animation-delay: 140ms;
   }
-  .code-block .token.function,
-  .code-block .token.attr-name {
-    color: var(--code-name);
+  .wall-link,
+  .hero-copy a svg {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .wall-link:is(:hover, :focus-within) {
+    transform: translateY(-4px);
+  }
+  .hero-copy a:is(:hover, :focus-visible) svg {
+    transform: translateX(3px);
+  }
+  @keyframes copy-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .site-section > div {
+      animation: copy-enter linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 22%;
+    }
   }
 }

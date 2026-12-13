@@ -23,7 +23,11 @@ export default defineConfig({
       favicon: '/favicon.svg',
       disable404Route: true,
       expressiveCode: false,
-      components: { Head: './src/components/docs-head.astro' },
+      customCss: ['./src/styles/docs.css'],
+      components: {
+        Head: './src/components/docs-head.astro',
+        SiteTitle: './src/components/docs-title.astro',
+      },
       sidebar: [
         {
           label: 'Get started',
@@ -89,6 +93,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    // Even small font subsets must be served from this origin under font-src 'self'.
+    build: { assetsInlineLimit: (path) => (path.endsWith('.woff2') ? false : undefined) },
     // prismjs loads languages with runtime require(); bundling it breaks the static prerender.
     environments: { prerender: { resolve: { external: ['prismjs'] } } },
   },

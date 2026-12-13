@@ -1,0 +1,103 @@
+@import '@backbricks/ui/theme.css';
+@import './prism.css';
+
+/* Starlight swaps its gray scale in light mode. The shared tokens already follow
+   the color-scheme selected by Starlight, including an explicit reader choice. */
+:root {
+  --sl-font: var(--bb-font-sans);
+  --sl-font-mono: var(--bb-font-mono);
+  --sl-color-white: var(--foreground);
+  --sl-color-gray-1: var(--foreground);
+  --sl-color-gray-2: color-mix(in srgb, var(--foreground) 72%, var(--muted-foreground));
+  --sl-color-gray-3: var(--muted-foreground);
+  --sl-color-gray-4: color-mix(in srgb, var(--muted-foreground) 55%, var(--border));
+  --sl-color-gray-5: var(--border);
+  --sl-color-gray-6: var(--mortar);
+  --sl-color-gray-7: color-mix(in srgb, var(--mortar) 66%, var(--background));
+  --sl-color-black: var(--background);
+  --sl-color-accent-low: color-mix(in srgb, var(--brand) 12%, var(--background));
+  --sl-color-accent: var(--brand);
+  --sl-color-accent-high: var(--brand);
+  --sl-color-text: var(--foreground);
+  --sl-color-text-accent: var(--brand);
+  --sl-color-text-invert: var(--brand-foreground);
+  --sl-color-bg: var(--background);
+  --sl-color-bg-nav: var(--background);
+  --sl-color-bg-sidebar: var(--sl-color-gray-7);
+  --sl-color-bg-inline-code: var(--mortar);
+  --sl-color-bg-accent: var(--brand);
+  --sl-color-hairline-light: var(--border);
+  --sl-color-hairline: var(--border);
+  --sl-color-hairline-shade: var(--border);
+}
+.docs-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 600 1.125rem/1.25 var(--bb-font-heading);
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.docs-title svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--brand);
+}
+:where(h1, h2, h3, h4, h5, h6):not(.not-content *) {
+  font-family: var(--bb-font-heading);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+.sidebar .top-level a {
+  border-radius: 0.5rem;
+  padding-block: 0.45rem;
+}
+.sidebar .top-level a[aria-current='page'] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: var(--sl-shadow-sm);
+}
+.sidebar a[aria-current='page']::after {
+  content: '';
+  width: 1rem;
+  height: 0.5rem;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+  border-radius: 0.125rem;
+  background: var(--brand);
+}
+.sl-markdown-content :where(a, code):not(.not-content *) {
+  text-underline-offset: 0.18em;
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content :not(pre) > code:not(.not-content *) {
+  border-radius: 0.3rem;
+}
+
+/* Keep the embedded Scalar reference on the same theme as the rest of the page. */
+#api-reference {
+  --scalar-font: var(--bb-font-sans);
+  --scalar-font-code: var(--bb-font-mono);
+  --scalar-background-1: var(--background);
+  --scalar-background-2: var(--sl-color-gray-7);
+  --scalar-background-3: var(--mortar);
+  --scalar-color-1: var(--foreground);
+  --scalar-color-2: var(--sl-color-gray-2);
+  --scalar-color-3: var(--muted-foreground);
+  --scalar-color-accent: var(--brand);
+  --scalar-background-accent: var(--sl-color-accent-low);
+  --scalar-border-color: var(--border);
+  --scalar-sidebar-search-background: var(--mortar);
+  --scalar-sidebar-search-color: var(--muted-foreground);
+  --scalar-sidebar-search-border-color: var(--border);
+  --scalar-button-1: var(--foreground);
+  --scalar-button-1-color: var(--background);
+}
+#api-reference .scalar-app {
+  color-scheme: inherit;
+}

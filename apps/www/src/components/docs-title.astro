@@ -1,0 +1,9 @@
+---
+import { LogoMark } from '@backbricks/ui';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+<a class="docs-title" href={siteTitleHref} translate="no">
+  <LogoMark />
+  {siteTitle}
+</a>

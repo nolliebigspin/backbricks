@@ -18,7 +18,10 @@ export function Section({ id, title, intro, tone = 'plain', children }: SectionP
   return (
     <section
       id={id}
-      className={cn('scroll-mt-16 border-t py-20 sm:py-24', tone === 'mortar' && 'bg-muted')}
+      className={cn(
+        'site-section scroll-mt-16 border-t py-20 sm:py-24',
+        tone === 'mortar' && 'bg-muted',
+      )}
     >
       <div className="mx-auto max-w-6xl px-6">
         <div className="max-w-2xl">

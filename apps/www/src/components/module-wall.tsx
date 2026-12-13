@@ -2,10 +2,16 @@ import { cn } from '@backbricks/ui';
 
 import { brickAvailability, bricks, upcomingBricks } from '../content/site.ts';
 
-type WallBrick = { name: string; kind: 'available' | 'candidate' | 'blank' };
+type WallBrick =
+  | { name: string; kind: 'candidate' | 'blank' }
+  | { name: string; kind: 'available'; guide: string };
 
 const candidates: WallBrick[] = upcomingBricks.map((name) => ({ name, kind: 'candidate' }));
-const available: WallBrick[] = bricks.map(({ name }) => ({ name, kind: 'available' }));
+const available: WallBrick[] = bricks.map(({ name, guide }) => ({
+  name,
+  guide,
+  kind: 'available',
+}));
 
 /** Unlabelled bricks so every course is wide enough to run off both edges of the screen. */
 const COURSE_LENGTH = 11;
@@ -35,7 +41,7 @@ const courses: WallBrick[][] = [
 ].map(pad);
 
 const brickStyles: Record<WallBrick['kind'], string> = {
-  available: 'border-brand bg-brand text-brand-foreground',
+  available: 'wall-link relative border-brand bg-brand text-brand-foreground',
   candidate: 'border-border bg-background text-muted-foreground',
   blank: 'border-border bg-muted',
 };
@@ -73,7 +79,11 @@ export function ModuleWall() {
                         : 'text-base font-semibold sm:text-xl',
                     )}
                   >
-                    {brick.name}
+                    {brick.kind === 'available' ? (
+                      <a href={brick.guide}>{brick.name}</a>
+                    ) : (
+                      brick.name
+                    )}
                   </span>
                 )}
                 {brick.kind === 'available' ? (

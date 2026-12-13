@@ -1,5 +1,14 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+// Authorize Scalar's static theme, toast CSS and scrollbar measurements on this page only.
+// Keep the hashes in sync with the pinned package and the production browser test.
+for (const hash of [
+  'sha256-UJ/OXwmK0FRaUNx6TP7A2UmJa/yW+fshl/tMF+bkz/I=',
+  'sha256-ytSamNPzOlbJsnmUoo+8XnXhh8AegKmK+A4AC8qsrI0=',
+  'sha256-im4bR8m0i9OTwS6FwAG4MKlk4URQdZkDu1Tx9kDpKNw=',
+  'sha256-v6FGbsebOHJ39qjwyswuNyhVylA7DHti/pqoiIvwbXQ=',
+] as const) Astro.csp?.insertStyleHash(hash);
 ---
 <StarlightPage
   frontmatter={{
@@ -38,6 +47,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
     telemetry: false,
     layout: 'classic',
     showSidebar: false,
+    hideDarkModeToggle: true,
     searchHotKey: 'i',
     withDefaultFonts: false,
     documentDownloadType: 'none',

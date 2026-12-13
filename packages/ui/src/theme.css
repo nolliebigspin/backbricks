@@ -1,0 +1,17 @@
+/* Running bond foundations shared by Tailwind and Starlight. Each host sets color-scheme. */
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource-variable/geist-mono';
+
+:root {
+  --bb-font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --bb-font-heading: 'Bricolage Grotesque Variable', var(--bb-font-sans);
+  --bb-font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+  --mortar: light-dark(oklch(0.947 0.005 135), oklch(0.211 0.006 237));
+  --brand: light-dark(oklch(0.525 0.163 32.5), oklch(0.659 0.159 32.7));
+  --brand-foreground: light-dark(oklch(1 0 0), oklch(0.18 0.01 235));
+  --background: light-dark(oklch(1 0 0), oklch(0.257 0.009 234));
+  --foreground: light-dark(oklch(0.251 0.01 229.4), oklch(0.937 0.004 150));
+  --muted-foreground: light-dark(oklch(0.497 0.016 234), oklch(0.712 0.014 229));
+  --border: light-dark(oklch(0.891 0.006 153.8), oklch(0.332 0.012 233));
+}

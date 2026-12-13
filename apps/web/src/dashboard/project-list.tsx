@@ -1,4 +1,6 @@
 import { Button, PageHeader } from '@backbricks/ui';
+import { Link, useNavigate } from '@tanstack/react-router';
+import { ArrowUpRight, Globe2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { admin } from '../auth/client.ts';
@@ -9,6 +11,7 @@ import { ProjectForm } from './project-form.tsx';
 import { useProjects } from './projects.ts';
 
 export function ProjectList() {
+  const navigate = useNavigate();
   const { t } = useTranslation();
   const { organizationId, role } = useTenant();
   const projects = useProjects();
@@ -23,15 +26,32 @@ export function ProjectList() {
       ) : projects.isError ? (
         <Feedback error={accountError(projects.error)} />
       ) : (
-        <ul className="divide-y rounded-lg border bg-background">
+        <ul className="grid gap-3 empty:hidden sm:grid-cols-2">
           {projects.data.pages
             .flatMap((page) => page.data)
             .map((project) => (
               <li key={project.id}>
-                <a className="block px-5 py-4 hover:bg-muted" href={`/projects/${project.id}`}>
-                  {project.name}
-                  <span className="ml-3 text-sm text-muted-foreground">{project.slug}</span>
-                </a>
+                <Link
+                  className="project-tile flex h-full items-center gap-4 rounded-xl border bg-card p-5"
+                  to="/projects/$projectId"
+                  params={{ projectId: project.id }}
+                >
+                  <span className="tile-icon">
+                    <Globe2 aria-hidden />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-heading text-lg font-semibold wrap-anywhere">
+                      {project.name}
+                    </span>
+                    <span className="block text-sm wrap-anywhere text-muted-foreground">
+                      {project.slug}
+                    </span>
+                  </span>
+                  <ArrowUpRight
+                    aria-hidden
+                    className="tile-arrow ml-auto size-5 shrink-0 text-muted-foreground"
+                  />
+                </Link>
               </li>
             ))}
         </ul>
@@ -60,7 +80,7 @@ export function ProjectList() {
                     headers: tenantHeaders(organizationId),
                   }),
                 );
-                window.location.assign(`/projects/${project.id}`);
+                await navigate({ to: '/projects/$projectId', params: { projectId: project.id } });
               }}
             />
           </div>
