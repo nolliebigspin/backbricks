@@ -55,7 +55,7 @@ test.skipIf(!uploadsAvailable)(
             ).status,
           ).toBe(422);
           await f.db.execute(
-            "alter table pgboss.job add constraint fixture_cleanup_enqueue_failure check (name <> 'uploads.cleanup-file') not valid",
+            "alter table pgboss.job_common add constraint fixture_cleanup_enqueue_failure check (name <> 'uploads.cleanup-file') not valid",
           );
           expect(
             (
@@ -69,7 +69,7 @@ test.skipIf(!uploadsAvailable)(
             ).status,
           ).toBe(500);
           await f.db.execute(
-            'alter table pgboss.job drop constraint fixture_cleanup_enqueue_failure',
+            'alter table pgboss.job_common drop constraint fixture_cleanup_enqueue_failure',
           );
           expect(
             (await f.use(async (tx) => tx.modules.uploads?.get(file.fileId, f.now())))?.deletedAt,
